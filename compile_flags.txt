@@ -1,0 +1,4 @@
+-Iinclude
+-Iexternal/glad/include
+-DGLFW_INCLUDE_NONE
+

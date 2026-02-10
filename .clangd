@@ -1,0 +1,5 @@
+CompileFlags:
+  Add:
+    - -Iinclude
+    - -Iexternal/glad/include
+    - -DGLFW_INCLUDE_NONE

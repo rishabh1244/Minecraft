@@ -1,0 +1,22 @@
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+void load_glad(GLFWwindow *window, int height , int width) {
+  glfwMakeContextCurrent(window);
+  gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+
+  glViewport(0, 0, height, width);
+}
+
+GLFWwindow *init_glfw_window(int x, int y, char *title) {
+  glfwInit();
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+  GLFWwindow *window = glfwCreateWindow(x, y, title,NULL, NULL);
+
+  load_glad(window,x,y) ;
+  return window;
+}
+
