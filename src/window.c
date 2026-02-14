@@ -7,7 +7,10 @@ void load_glad(GLFWwindow *window, int height , int width) {
 
   glViewport(0, 0, height, width);
 }
-
+void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+{
+    glViewport(0, 0, width, height);
+}
 GLFWwindow *init_glfw_window(int x, int y, char *title) {
   glfwInit();
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -17,6 +20,7 @@ GLFWwindow *init_glfw_window(int x, int y, char *title) {
   GLFWwindow *window = glfwCreateWindow(x, y, title,NULL, NULL);
 
   load_glad(window,x,y) ;
+  glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
   return window;
 }
 

@@ -21,6 +21,52 @@ mat4* mat4_scale(mat4* r, vec3 s) {
     r->m[10] *= s.z;
     return r;
 }
+mat4* mat4_rotate_y(mat4* r, float a)
+{
+    float c = cosf(a);
+    float s = sinf(a);
+
+    float m0 = r->m[0];
+    float m4 = r->m[4];
+    float m8 = r->m[8];
+
+    float m2 = r->m[2];
+    float m6 = r->m[6];
+    float m10 = r->m[10];
+
+    r->m[0]  =  m0 * c + m2 * s;
+    r->m[4]  =  m4 * c + m6 * s;
+    r->m[8]  =  m8 * c + m10 * s;
+
+    r->m[2]  = -m0 * s + m2 * c;
+    r->m[6]  = -m4 * s + m6 * c;
+    r->m[10] = -m8 * s + m10 * c;
+
+    return r;
+}
+mat4* mat4_rotate_x(mat4* r, float a)
+{
+    float c = cosf(a);
+    float s = sinf(a);
+
+    float m1 = r->m[1];
+    float m5 = r->m[5];
+    float m9 = r->m[9];
+
+    float m2 = r->m[2];
+    float m6 = r->m[6];
+    float m10 = r->m[10];
+
+    r->m[1]  = m1 * c + m2 * -s;
+    r->m[5]  = m5 * c + m6 * -s;
+    r->m[9]  = m9 * c + m10 * -s;
+
+    r->m[2]  = m1 * s + m2 * c;
+    r->m[6]  = m5 * s + m6 * c;
+    r->m[10] = m9 * s + m10 * c;
+
+    return r;
+}
 mat4* mat4_rotate_z(mat4* r, float a) {
     float c = cosf(a);
     float s = sinf(a);

@@ -14,6 +14,8 @@ typedef struct {
 mat4 mat4_identity(void);
 mat4* mat4_translate(mat4* r, vec3 t);
 mat4* mat4_scale(mat4* r, vec3 s);
+mat4* mat4_rotate_x(mat4* r, float a);
+mat4* mat4_rotate_y(mat4* r, float a);
 mat4* mat4_rotate_z(mat4* r, float a);
     mat4* mat4_perspective(
     mat4* r,
