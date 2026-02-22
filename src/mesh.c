@@ -14,12 +14,6 @@ Mesh mesh_create(float *vertices, int count) {
   glBufferData(GL_ARRAY_BUFFER, sizeof(float) * count, vertices,
                GL_STATIC_DRAW);
 
-  // glVertexAttribPointer(
-  // 0, 3, GL_FLOAT, GL_FALSE,
-  // 3 * sizeof(float),
-  // (void*)0
-  // );
-  // position (location = 0)
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)0);
   glEnableVertexAttribArray(0);
 
@@ -31,8 +25,11 @@ Mesh mesh_create(float *vertices, int count) {
 }
 
 void mesh_draw(Mesh *mesh) {
-    glEnable(GL_DEPTH_TEST);
-glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glBindVertexArray(mesh->VAO);
   glDrawArrays(GL_TRIANGLES, 0, mesh->vertexCount);
+}
+
+void mesh_draw_instanced(Mesh *mesh, int instanceCount) {
+  glBindVertexArray(mesh->VAO);
+  glDrawArraysInstanced(GL_TRIANGLES, 0, mesh->vertexCount, instanceCount);
 }

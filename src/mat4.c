@@ -44,6 +44,55 @@ mat4* mat4_rotate_y(mat4* r, float a)
 
     return r;
 }
+
+
+
+mat4 lookAt(float eyeX, float eyeY, float eyeZ,
+            float centerX, float centerY, float centerZ,
+            float upX, float upY, float upZ)
+{
+    // Forward vector
+    float fx = centerX - eyeX;
+    float fy = centerY - eyeY;
+    float fz = centerZ - eyeZ;
+
+    float fl = sqrtf(fx*fx + fy*fy + fz*fz);
+    fx /= fl; fy /= fl; fz /= fl;
+
+    // Right = forward × up
+    float rx = fy*upZ - fz*upY;
+    float ry = fz*upX - fx*upZ;
+    float rz = fx*upY - fy*upX;
+
+    float rl = sqrtf(rx*rx + ry*ry + rz*rz);
+    rx /= rl; ry /= rl; rz /= rl;
+
+    // Recalculate up
+    float ux = ry*fz - rz*fy;
+    float uy = rz*fx - rx*fz;
+    float uz = rx*fy - ry*fx;
+
+    mat4 view = mat4_identity();
+
+    view.m[0] = rx;
+    view.m[1] = ux;
+    view.m[2] = -fx;
+
+    view.m[4] = ry;
+    view.m[5] = uy;
+    view.m[6] = -fy;
+
+    view.m[8]  = rz;
+    view.m[9]  = uz;
+    view.m[10] = -fz;
+
+    view.m[12] = -(rx*eyeX + ry*eyeY + rz*eyeZ);
+    view.m[13] = -(ux*eyeX + uy*eyeY + uz*eyeZ);
+    view.m[14] =  (fx*eyeX + fy*eyeY + fz*eyeZ);
+
+    return view;
+}
+
 mat4* mat4_rotate_x(mat4* r, float a)
 {
     float c = cosf(a);

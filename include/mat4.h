@@ -24,7 +24,9 @@ mat4* mat4_rotate_z(mat4* r, float a);
     float near,
     float far
 );
-
+mat4 lookAt(float eyeX, float eyeY, float eyeZ,
+            float centerX, float centerY, float centerZ,
+            float upX, float upY, float upZ);
 /* operations */
 mat4* mat4_mul(mat4* r, const mat4* a, const mat4* b);
 
